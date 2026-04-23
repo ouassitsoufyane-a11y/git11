@@ -58,3 +58,75 @@ let clients = [
     ]
   }
 ];
+
+function  afficherClients() {
+  clients.forEach(cl => {
+    console.log(`Client: ${cl.prenom} ${cl.nom}, Ville: ${cl.ville}`);
+  });
+}
+
+function afficherCommandes(clientId) {
+  const client = clients.find(cl => cl.id === clientId);
+  return client ;
+}
+
+function afficherProduits(commandId) {
+  for (const client of clients) {
+    const commande = client.commandes.find(cmd => cmd.id === commandId);
+    if (commande) {
+      return commande.produits;
+    }
+  }
+}
+
+function chercherClient(id) {
+  return clients.find(cl => cl.id === id);
+}
+
+function afficherCommandesNonPayees() {
+  const commandesNonPayees = [];
+  clients.forEach(client => {
+    client.commandes.forEach(commande => {
+      if (commande.payee === false) {
+        commandesNonPayees.push(commande);
+      }
+    });
+  });
+  return commandesNonPayees;
+}
+
+function ajouterCommande(idClient, nouvelleCommande) {
+  const client = clients.find(cl => cl.id === idClient);
+  if (client) {
+    client.commandes.push(nouvelleCommande);
+  }
+}
+
+function modifierQuantite(idCommande, idProduit, nouvelleQuantite) {
+  for (const client of clients) {
+    const commande = client.commandes.find(cmd => cmd.id === idCommande);
+    if (commande) {
+      const produit = commande.produits.find(prod => prod.id === idProduit);
+      if (produit) {
+        produit.quantite = nouvelleQuantite;
+        return;
+      }
+    }
+  }
+}
+
+function supprimerCommande(idCommande) {
+  clients.forEach(client => {
+    client.commandes = client.commandes.filter(cmd => cmd.id !== idCommande);
+  })};
+
+function validerCommande(idCommande){
+  let expreg = /^[A-Z]{3}-\d{4}-\d{3}$/;
+  if(expreg.test(idCommande)) {
+    console.log("ID de commande valide.");
+  } else {
+    console.log("ID de commande invalide.");
+  }
+
+}
+
